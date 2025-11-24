@@ -246,21 +246,104 @@ apim api upgrade-access -s prod \
 
 ## Depreciar/Aposentar Durante Importação
 
-Ao importar uma nova API que substitui uma existente, você pode automaticamente depreciar ou aposentar a API antiga:
+⚠️ **IMPORTANTE**: Os parâmetros `-refAPIDeprecate`, `-refAPIRetire` e `-refAPIRetireDate` **só funcionam em condições muito específicas**.
+
+### Como Funciona o Processo de Recriação
+
+Quando uma API precisa ser recriada (mudanças breaking ou `-forceUpdate`), o CLI:
+
+1. **SEMPRE cria uma NOVA API** (com novo ID)
+2. **Migra clientes** da API antiga para a nova (se a antiga estiver `published`)
+3. **Decide o que fazer com a API antiga**:
+   - **SEM os parâmetros**: **DELETA** a API antiga
+   - **COM os parâmetros**: **DEPRECIA/APOSENTA** a API antiga (não deleta)
+
+### Quando Funcionam
+
+Estes parâmetros **só são aplicados** quando **TODAS** as condições abaixo são verdadeiras:
+
+1. ✅ **Uma API existente precisa ser RECRIADA** (não quando uma API completamente nova é criada)
+   - Isso acontece quando há mudanças breaking que requerem recriação
+   - OU quando você usa `-forceUpdate` para forçar recriação
+   - OU quando `zeroDowntimeUpdate=true` e a API está published
+
+2. ✅ **A API antiga está PUBLISHED** (obrigatório para depreciação/aposentadoria!)
+   - Se a API antiga estiver `unpublished` ou `deprecated`, os parâmetros são parcialmente ignorados
+   - O método `upgradeAccess` (que deprecia/aposenta) só é chamado se `actualAPI.getState().equals(Constants.API_PUBLISHED)`
+
+### Comportamento Detalhado
+
+#### Com os Parâmetros (`-refAPIDeprecate` ou `-refAPIRetire`)
+
+**Se a API antiga está `published`**:
+1. ✅ Cria nova API (novo ID)
+2. ✅ Migra clientes da antiga para nova
+3. ✅ Deprecia/aposenta a API antiga (com `retirementDate` se fornecido)
+4. ✅ **NÃO deleta** a API antiga
+
+**Se a API antiga está `unpublished` ou `deprecated`**:
+1. ✅ Cria nova API (novo ID)
+2. ❌ NÃO migra clientes (porque `upgradeAccess` não é chamado)
+3. ❌ NÃO deprecia/aposenta (porque `upgradeAccess` não é chamado)
+4. ✅ **NÃO deleta** a API antiga (comportamento diferente do padrão)
+
+#### Sem os Parâmetros
+
+**Independente do estado da API antiga**:
+1. ✅ Cria nova API (novo ID)
+2. ✅ Migra clientes (se a antiga estiver `published`)
+3. ❌ NÃO deprecia/aposenta
+4. ✅ **DELETA** a API antiga
+
+### Quando NÃO Funcionam
+
+Estes parâmetros **NÃO funcionam** quando:
+
+- ❌ Você está criando uma API completamente nova (sem API existente com mesmo path/version/vhost)
+- ❌ As mudanças podem ser aplicadas diretamente na API existente (sem recriação)
+- ❌ Você está apenas atualizando propriedades não-breaking da API existente
+- ❌ A API antiga não existe (primeira importação)
+
+**Nota sobre API antiga não-publicada**: Se a API antiga não estiver `published`, os parâmetros evitam a deleção, mas não deprecia/aposenta porque `upgradeAccess` não é chamado.
+
+### Exemplo de Uso Correto
 
 ```bash
+# Cenário: API v1.0 existe e está published
+# Você faz mudanças breaking que requerem recriação (ex: mudar path, security, etc.)
+# OU usa -forceUpdate para forçar recriação
+
 apim api import -c apis/nova-api.yaml -s prod \
+  -forceUpdate \
   -refAPIDeprecate true \
   -refAPIRetire true \
   -refAPIRetireDate "31.12.2025"
 ```
 
 **Parâmetros**:
+- `-forceUpdate`: Força recriação da API (necessário se não houver mudanças breaking)
 - `-refAPIDeprecate true`: Marca API antiga como depreciada
 - `-refAPIRetire true`: Marca API antiga como aposentada
 - `-refAPIRetireDate "31.12.2025"`: Define data de aposentadoria
 
-**Nota**: Estes parâmetros só funcionam quando uma nova API é criada para substituir uma existente (quando há mudanças que requerem recriação da API).
+### Recomendação
+
+**Para a maioria dos casos, use o comando `upgrade-access` separadamente** após criar a nova API:
+
+```bash
+# 1. Criar nova API (com versão diferente para não sobrescrever)
+apim api import -c apis/nova-api-v2.yaml -s prod
+
+# 2. Migrar clientes e depreciar API antiga (mais confiável)
+apim api upgrade-access -s prod \
+  -n "*Nova-API*" \
+  -refAPIName "*API-Antiga*" \
+  -refAPIDeprecate true \
+  -refAPIRetire true \
+  -refAPIRetireDate "31.12.2025"
+```
+
+Esta abordagem é mais confiável e funciona independentemente do estado da API antiga.
 
 ## Exemplos Práticos
 
