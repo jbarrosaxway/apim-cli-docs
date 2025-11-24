@@ -1,0 +1,17 @@
+name: Aplicação Simples com API
+organization: API Development
+description: Exemplo básico de aplicação com acesso a uma única API
+state: approved
+enabled: true
+email: app-simples@example.com
+
+# Credenciais básicas
+credentials:
+  - credentialType: apikeys
+    enabled: true
+
+# Acesso a uma única API
+apis:
+  - apiName: PetStore API
+    apiVersion: 1.0.0
+

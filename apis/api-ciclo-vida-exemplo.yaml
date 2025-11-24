@@ -1,0 +1,50 @@
+# Exemplo de configuração de API demonstrando diferentes estados do ciclo de vida
+# Este arquivo mostra como configurar uma API em diferentes estados
+
+name: API Exemplo Ciclo de Vida
+path: /api/v1/exemplo
+version: 1.0.0
+organization: Minha Organização
+
+# ============================================================================
+# ESTADOS POSSÍVEIS:
+# ============================================================================
+# state: unpublished  - API não publicada (padrão para desenvolvimento)
+# state: published     - API publicada e disponível para consumo
+# state: deprecated    - API depreciada (ainda funciona mas está obsoleta)
+# state: deleted       - API removida (use com cuidado!)
+# ============================================================================
+
+# Estado inicial: não publicada
+state: unpublished
+
+# ============================================================================
+# DATA DE APOSENTADORIA (retirementDate)
+# ============================================================================
+# Só é aplicada quando state: deprecated
+# Formatos suportados:
+#   - yyyy-MM-dd (ex: 2025-12-31)
+#   - dd.MM.yyyy (ex: 31.12.2025)
+#   - dd/MM/yyyy (ex: 31/12/2025)
+#   - dd-MM-yyyy (ex: 31-12-2025)
+# ============================================================================
+# retirementDate: "2025-12-31"
+
+# Configurações básicas da API
+inboundProfiles:
+  _default:
+    securityProfile: "_default"
+    corsProfile: "_default"
+    monitorAPI: true
+
+securityProfiles:
+  - name: "_default"
+    isDefault: true
+    devices:
+      - name: API Key
+        type: apiKey
+        order: 0
+        properties:
+          apiKeyFieldName: KeyId
+          takeFrom: QUERY
+

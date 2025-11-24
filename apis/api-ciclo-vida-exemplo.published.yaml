@@ -1,0 +1,8 @@
+# Exemplo: API publicada
+# Este arquivo sobrescreve o arquivo base para publicar a API
+
+# Estado: publicada
+state: published
+
+# Nota: Outras propriedades são herdadas do arquivo base (api-ciclo-vida-exemplo.yaml)
+

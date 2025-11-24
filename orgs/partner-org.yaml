@@ -1,0 +1,7 @@
+name: Organização Parceira
+description: Organização para parceiros de negócio
+email: partner@example.com
+phone: "+55 11 88888-8888"
+enabled: true
+image: ../images/partner-logo.jpg
+

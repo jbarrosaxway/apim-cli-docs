@@ -1,0 +1,11 @@
+# Exemplo: API depreciada com data de aposentadoria
+# Este arquivo sobrescreve o arquivo base para marcar a API como depreciada
+
+# Estado: depreciada
+state: deprecated
+
+# Data de aposentadoria (formato: yyyy-MM-dd)
+retirementDate: "2025-12-31"
+
+# Nota: Outras propriedades são herdadas do arquivo base (api-ciclo-vida-exemplo.yaml)
+

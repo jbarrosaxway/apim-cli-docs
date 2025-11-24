@@ -1,0 +1,11 @@
+name: Minha Aplicação - Produção
+description: Aplicação de exemplo para integração com APIs - Ambiente de Produção
+email: app-prod@example.com
+
+# Em produção, a aplicação pode ter acesso a APIs adicionais
+apis:
+  - apiName: PetStore API
+    apiVersion: 1.0.0
+  - apiName: Payment API
+    apiVersion: 2.1.0
+

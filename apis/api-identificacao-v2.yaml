@@ -1,0 +1,28 @@
+# Exemplo: API v2.0 - Mesmo path, versão diferente = Nova API
+# Este arquivo demonstra que mesmo path com versão diferente cria uma nova API
+# NÃO sobrescreve a v1.0
+
+name: Minha API
+path: /api/v1/minha-api
+version: 2.0.0  # Versão diferente = Nova API
+state: published
+organization: Minha Organização
+
+# Configurações básicas
+inboundProfiles:
+  _default:
+    securityProfile: "_default"
+    corsProfile: "_default"
+    monitorAPI: true
+
+securityProfiles:
+  - name: "_default"
+    isDefault: true
+    devices:
+      - name: API Key
+        type: apiKey
+        order: 0
+        properties:
+          apiKeyFieldName: KeyId
+          takeFrom: QUERY
+

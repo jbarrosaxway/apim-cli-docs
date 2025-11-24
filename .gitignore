@@ -1,0 +1,24 @@
+# Ignorar arquivos com credenciais
+# Mantenha apenas os arquivos .sample ou templates
+
+# Arquivos de ambiente com credenciais reais
+conf/env.*.properties
+!conf/env.properties.sample
+!conf/env.*.properties.sample
+
+# Arquivos de backup
+*.bak
+*.backup
+
+# Arquivos temporários
+*.tmp
+*.log
+
+# Arquivos exportados
+exported-*/
+backup/
+
+# Arquivos de imagem (opcional - descomente se não quiser versionar)
+# images/*.jpg
+# images/*.png
+

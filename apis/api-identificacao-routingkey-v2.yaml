@@ -1,0 +1,28 @@
+# Exemplo: API com apiRoutingKey diferente - Mesmo path/version, routingKey diferente = Nova API
+# Este arquivo demonstra que apiRoutingKey diferente cria uma nova API
+
+name: Minha API
+path: /api/v1/minha-api
+version: 1.0.0
+apiRoutingKey: v2  # apiRoutingKey diferente = Nova API
+state: published
+organization: Minha Organização
+
+# Configurações básicas
+inboundProfiles:
+  _default:
+    securityProfile: "_default"
+    corsProfile: "_default"
+    monitorAPI: true
+
+securityProfiles:
+  - name: "_default"
+    isDefault: true
+    devices:
+      - name: API Key
+        type: apiKey
+        order: 0
+        properties:
+          apiKeyFieldName: KeyId
+          takeFrom: QUERY
+

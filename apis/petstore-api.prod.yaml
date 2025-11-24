@@ -1,0 +1,11 @@
+name: PetStore API - Produção
+state: published
+vhost: api.prod.example.com
+image: ../images/petstore-icon.jpg
+description: API PetStore rodando no ambiente de produção
+tags:
+  - petstore
+  - pets
+  - api
+  - production
+

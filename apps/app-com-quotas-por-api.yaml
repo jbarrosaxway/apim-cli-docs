@@ -1,0 +1,58 @@
+name: Aplicação com Quotas por API
+organization: API Development
+description: Aplicação com quotas específicas configuradas por API
+state: approved
+enabled: true
+email: app-quotas@example.com
+
+credentials:
+  - credentialType: apikeys
+    enabled: true
+
+# Acesso a APIs
+apis:
+  - apiName: PetStore API
+    apiVersion: 1.0.0
+  - apiName: Weather API
+  - apiName: Payment API
+    apiVersion: 2.1.0
+
+# Quotas específicas por API
+appQuota:
+  restrictions:
+    # Quota global para todas as APIs
+    - api: "*"
+      method: "*"
+      type: throttle
+      config:
+        messages: 10000
+        period: day
+        per: 1
+    
+    # Quota específica para PetStore API
+    - api: PetStore API
+      method: "*"
+      type: throttle
+      config:
+        messages: 5000
+        period: hour
+        per: 1
+    
+    # Quota específica para Payment API (mais restritiva)
+    - api: Payment API
+      method: "*"
+      type: throttle
+      config:
+        messages: 1000
+        period: hour
+        per: 1
+    
+    # Quota para método específico
+    - api: Weather API
+      method: GET
+      type: throttle
+      config:
+        messages: 200
+        period: minute
+        per: 1
+

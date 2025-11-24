@@ -1,0 +1,12 @@
+name: Minha Aplicação
+organization: API Development
+description: Aplicação de exemplo para integração com APIs
+email: app@example.com
+phone: "+55 11 99999-9999"
+credentials:
+  - type: apikey
+    enabled: true
+apis:
+  - apiName: PetStore API
+    apiVersion: 1.0.0
+

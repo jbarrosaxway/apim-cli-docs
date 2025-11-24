@@ -1,0 +1,5 @@
+name: PetStore API - QA
+state: unpublished
+vhost: api.qa.example.com
+description: API PetStore rodando no ambiente de QA/Teste
+

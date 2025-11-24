@@ -1,0 +1,24 @@
+name: PetStore API
+path: /petstore/v1
+version: 1.0.0
+state: unpublished
+organization: API Development
+descriptionType: original
+apiSpecification:
+  resource: ../petstore.json
+securityProfiles:
+  - name: _default
+    isDefault: true
+    devices:
+      - name: API Key
+        type: apiKey
+        order: 1
+outboundProfiles:
+  - name: _default
+    authenticationProfile: _default
+    routeType: proxy
+tags:
+  - petstore
+  - pets
+  - api
+

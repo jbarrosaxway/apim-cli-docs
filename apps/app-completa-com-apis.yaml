@@ -1,0 +1,65 @@
+name: Aplicação Completa com Múltiplas APIs
+organization: API Development
+description: Aplicação de exemplo com acesso a múltiplas APIs
+state: approved
+enabled: true
+email: app-completa@example.com
+phone: "+55 11 99999-9999"
+image: ../images/app-icon.jpg
+
+# Credenciais da aplicação
+credentials:
+  # API Key
+  - credentialType: apikeys
+    enabled: true
+    corsOrigins:
+      - "*"
+  
+  # OAuth (opcional)
+  - credentialType: oauth
+    enabled: true
+    type: confidential
+    corsOrigins: []
+    redirectUrls:
+      - https://localhost:8088/client/apigateway/callback
+
+# Acesso a APIs
+# A aplicação terá acesso às seguintes APIs
+apis:
+  # API 1: PetStore API (com versão específica)
+  - apiName: PetStore API
+    apiVersion: 1.0.0
+  
+  # API 2: Outra API (sem versão - será usada a versão padrão se houver apenas uma)
+  - apiName: Weather API
+  
+  # API 3: API com versão específica
+  - apiName: Payment API
+    apiVersion: 2.1.0
+
+# Quotas da aplicação (opcional)
+appQuota:
+  restrictions:
+    # Quota global para todas as APIs
+    - api: "*"
+      method: "*"
+      type: throttle
+      config:
+        messages: 10000
+        period: day
+        per: 1
+    
+    # Quota específica para uma API
+    - api: PetStore API
+      method: "*"
+      type: throttle
+      config:
+        messages: 5000
+        period: hour
+        per: 1
+
+# Propriedades customizadas (opcional)
+customProperties:
+  publicApp: true
+  environment: development
+

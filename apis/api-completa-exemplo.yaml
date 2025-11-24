@@ -1,0 +1,126 @@
+# Exemplo: API Completa com todos os campos principais
+# Este arquivo demonstra uma configuração completa de API com todos os campos comuns
+
+name: API Completa Exemplo
+path: /api/v1/completa
+version: 1.0.0
+state: published
+organization: Minha Organização
+
+# Descrição
+summary: Resumo da API completa
+descriptionType: manual
+descriptionManual: |
+  Esta é uma descrição completa da API em **Markdown**.
+  
+  ## Funcionalidades
+  - Funcionalidade 1
+  - Funcionalidade 2
+
+# Virtual Host (opcional)
+vhost: api.example.com
+
+# Query String Version (opcional - tem prioridade sobre version para identificação)
+# apiRoutingKey: v1
+
+# Data de aposentadoria (só aplicada quando state: deprecated)
+# retirementDate: "2025-12-31"
+
+# Imagem da API (opcional)
+# image: api-icon.jpg
+
+# Backend Basepath (opcional)
+# backendBasepath: https://backend.example.com:8080
+
+# Tags (opcional)
+tags:
+  - exemplo
+  - completa
+  - api
+
+# Custom Properties (opcional)
+customProperties:
+  customProperty1: "Valor 1"
+  customProperty2: "Valor 2"
+
+# Inbound Profiles
+inboundProfiles:
+  _default:
+    securityProfile: "_default"
+    corsProfile: "_default"
+    monitorAPI: true
+
+# Security Profiles
+securityProfiles:
+  - name: "_default"
+    isDefault: true
+    devices:
+      - name: API Key
+        type: apiKey
+        order: 0
+        properties:
+          apiKeyFieldName: KeyId
+          takeFrom: QUERY
+
+# Outbound Profiles (opcional)
+outboundProfiles:
+  _default:
+    authenticationProfile: "_default"
+    routeType: proxy
+    # requestPolicy: "Request Policy Name"
+    # responsePolicy: "Response Policy Name"
+    # routingPolicy: "Routing Policy Name"
+    # faultHandlerPolicy: "Fault Handler Policy Name"
+
+# Authentication Profiles (opcional)
+authenticationProfiles:
+  - name: "_default"
+    isDefault: true
+    type: apiKey
+    parameters:
+      apiKey: "your-api-key-here"
+      apiKeyField: "KeyId"
+      httpLocation: "QUERYSTRING_PARAMETER"
+
+# CORS Profiles (opcional)
+corsProfiles:
+  - name: "_default"
+    isDefault: true
+    allowedOrigins:
+      - "*"
+    allowedMethods:
+      - GET
+      - POST
+      - PUT
+      - DELETE
+    allowedHeaders:
+      - "*"
+    exposedHeaders:
+      - "X-Custom-Header"
+
+# Client Organizations (opcional - organizações com acesso)
+# clientOrganizations:
+#   - name: "Organização Parceira"
+
+# Application Quota (opcional)
+# applicationQuota:
+#   restrictions:
+#     - api: "*"
+#       method: "*"
+#       type: throttle
+#       config:
+#         messages: 1000
+#         period: "hour"
+#         per: 1
+
+# System Quota (opcional)
+# systemQuota:
+#   restrictions:
+#     - api: "*"
+#       method: "*"
+#       type: throttle
+#       config:
+#         messages: 10000
+#         period: "hour"
+#         per: 1
+
