@@ -100,6 +100,10 @@ version: 1.0.0
 
 ### Exemplo 4: VHost Diferente → Nova API
 
+**Arquivos de exemplo disponíveis**:
+- [apis/api-identificacao-vhost.yaml](apis/api-identificacao-vhost.yaml) - API com vhost
+- [apis/api-identificacao-vhost2.yaml](apis/api-identificacao-vhost2.yaml) - API com vhost diferente
+
 **API Original**:
 ```yaml
 name: Minha API
@@ -119,6 +123,10 @@ vhost: api2.example.com
 **Resultado**: ✅ **Cria uma nova API** (vhost diferente)
 
 ### Exemplo 5: apiRoutingKey vs Version
+
+**Arquivos de exemplo disponíveis**:
+- [apis/api-identificacao-routingkey.yaml](apis/api-identificacao-routingkey.yaml) - API com apiRoutingKey
+- [apis/api-identificacao-routingkey-v2.yaml](apis/api-identificacao-routingkey-v2.yaml) - API com apiRoutingKey diferente
 
 **API com Version**:
 ```yaml
@@ -234,13 +242,17 @@ apiRoutingKey: v1
 
 **Solução**: Use versões diferentes
 
+**Arquivos de exemplo disponíveis**:
+- [apis/api-identificacao-v1.yaml](apis/api-identificacao-v1.yaml) - API v1.0
+- [apis/api-identificacao-v2.yaml](apis/api-identificacao-v2.yaml) - API v2.0 (versão diferente)
+
 ```yaml
-# apis/minha-api-v1.yaml
+# apis/api-identificacao-v1.yaml
 name: Minha API
 path: /api/v1/minha-api
 version: 1.0.0
 
-# apis/minha-api-v2.yaml
+# apis/api-identificacao-v2.yaml
 name: Minha API
 path: /api/v1/minha-api
 version: 2.0.0
@@ -248,10 +260,10 @@ version: 2.0.0
 
 ```bash
 # Importar v1.0
-apim api import -c apis/minha-api-v1.yaml -s prod
+apim api import -c apis/api-identificacao-v1.yaml -s prod
 
 # Importar v2.0 (cria nova API, não sobrescreve v1.0)
-apim api import -c apis/minha-api-v2.yaml -s prod
+apim api import -c apis/api-identificacao-v2.yaml -s prod
 ```
 
 ### Cenário 2: Atualizar API Existente

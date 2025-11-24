@@ -351,6 +351,43 @@ Se configurações do stage não estão sendo aplicadas:
 - **[COMANDOS.md](COMANDOS.md)** - Exemplos práticos de comandos
 - **[INICIO_RAPIDO.md](INICIO_RAPIDO.md)** - Guia rápido de início
 
+## Arquivos de Exemplo
+
+Esta documentação inclui arquivos YAML de exemplo organizados por categoria:
+
+### APIs (`apis/`)
+- **Identificação de APIs**: Exemplos demonstrando como versão, vhost e apiRoutingKey afetam a identificação
+  - [api-identificacao-v1.yaml](apis/api-identificacao-v1.yaml), [api-identificacao-v2.yaml](apis/api-identificacao-v2.yaml)
+  - [api-identificacao-vhost.yaml](apis/api-identificacao-vhost.yaml), [api-identificacao-vhost2.yaml](apis/api-identificacao-vhost2.yaml)
+  - [api-identificacao-routingkey.yaml](apis/api-identificacao-routingkey.yaml), [api-identificacao-routingkey-v2.yaml](apis/api-identificacao-routingkey-v2.yaml)
+- **Ciclo de Vida**: Exemplos de diferentes estados
+  - [api-ciclo-vida-exemplo.yaml](apis/api-ciclo-vida-exemplo.yaml) (unpublished)
+  - [api-ciclo-vida-exemplo.published.yaml](apis/api-ciclo-vida-exemplo.published.yaml)
+  - [api-ciclo-vida-exemplo.deprecated.yaml](apis/api-ciclo-vida-exemplo.deprecated.yaml)
+  - [api-ciclo-vida-exemplo.retirementDate.yaml](apis/api-ciclo-vida-exemplo.retirementDate.yaml)
+- **Migração**: Exemplos para migração de versão
+  - [api-migracao-v1.yaml](apis/api-migracao-v1.yaml), [api-migracao-v2.yaml](apis/api-migracao-v2.yaml)
+- **Configuração por Ambiente**: Exemplos com overrides
+  - [petstore-api.yaml](apis/petstore-api.yaml) + [petstore-api.dev.yaml](apis/petstore-api.dev.yaml), [petstore-api.qa.yaml](apis/petstore-api.qa.yaml), [petstore-api.prod.yaml](apis/petstore-api.prod.yaml)
+- **Exemplo Completo**: [api-completa-exemplo.yaml](apis/api-completa-exemplo.yaml) - Referência completa de todos os campos
+- **Documentação**: [apis/README.md](apis/README.md) - Guia completo dos exemplos de APIs
+
+### Aplicações (`apps/`)
+- [myapp.yaml](apps/myapp.yaml), [myapp.prod.yaml](apps/myapp.prod.yaml) - Exemplo básico com override
+- [app-simples-com-api.yaml](apps/app-simples-com-api.yaml) - Aplicação com acesso a uma API
+- [app-multiplas-apis.yaml](apps/app-multiplas-apis.yaml) - Aplicação com acesso a múltiplas APIs
+- [app-completa-com-apis.yaml](apps/app-completa-com-apis.yaml) - Aplicação completa com APIs, credenciais e quotas
+- [app-com-oauth-e-apis.yaml](apps/app-com-oauth-e-apis.yaml) - Aplicação com OAuth e APIs
+- [app-com-quotas-por-api.yaml](apps/app-com-quotas-por-api.yaml) - Aplicação com quotas específicas por API
+- **Documentação**: [apps/EXEMPLOS_APIS.md](apps/EXEMPLOS_APIS.md) - Guia de aplicações com acesso a APIs
+
+### Organizações (`orgs/`)
+- [partner-org.yaml](orgs/partner-org.yaml), [partner-org.prod.yaml](orgs/partner-org.prod.yaml) - Exemplo de organização com override
+
+### Configurações (`conf/`)
+- [env.properties.sample](conf/env.properties.sample) - Template base de propriedades
+- [env.dev.properties.sample](conf/env.dev.properties.sample), [env.qa.properties.sample](conf/env.qa.properties.sample), [env.prod.properties.sample](conf/env.prod.properties.sample) - Templates por ambiente
+
 ## Referências
 
 - [Documentação Oficial do APIM-CLI](https://github.com/Axway-API-Management-Plus/apim-cli/wiki)

@@ -70,14 +70,16 @@ organization: Minha Organização
 
 ### 1. Publicar uma API
 
+**Arquivo de exemplo**: [apis/api-ciclo-vida-exemplo.published.yaml](apis/api-ciclo-vida-exemplo.published.yaml)
+
 ```bash
-apim api import -c apis/minha-api.yaml -s prod
+apim api import -c apis/api-ciclo-vida-exemplo.published.yaml -s prod
 ```
 
-**Arquivo de configuração** (`apis/minha-api.yaml`):
+**Arquivo de configuração** (`apis/api-ciclo-vida-exemplo.published.yaml`):
 ```yaml
-name: Minha API
-path: /api/v1/minha-api
+name: API Exemplo Ciclo de Vida
+path: /api/v1/exemplo
 state: published
 version: 1.0.0
 organization: Minha Organização
@@ -85,14 +87,16 @@ organization: Minha Organização
 
 ### 2. Depreciar uma API
 
+**Arquivo de exemplo**: [apis/api-ciclo-vida-exemplo.deprecated.yaml](apis/api-ciclo-vida-exemplo.deprecated.yaml)
+
 ```bash
-apim api import -c apis/minha-api.yaml -s prod -force
+apim api import -c apis/api-ciclo-vida-exemplo.deprecated.yaml -s prod -force
 ```
 
-**Arquivo de configuração** (`apis/minha-api.yaml`):
+**Arquivo de configuração** (`apis/api-ciclo-vida-exemplo.deprecated.yaml`):
 ```yaml
-name: Minha API
-path: /api/v1/minha-api
+name: API Exemplo Ciclo de Vida
+path: /api/v1/exemplo
 state: deprecated
 version: 1.0.0
 organization: Minha Organização
@@ -102,14 +106,16 @@ organization: Minha Organização
 
 ### 3. Depreciar com Data de Aposentadoria
 
+**Arquivo de exemplo**: [apis/api-ciclo-vida-exemplo.retirementDate.yaml](apis/api-ciclo-vida-exemplo.retirementDate.yaml)
+
 ```bash
-apim api import -c apis/minha-api.yaml -s prod -force
+apim api import -c apis/api-ciclo-vida-exemplo.retirementDate.yaml -s prod -force
 ```
 
-**Arquivo de configuração** (`apis/minha-api.yaml`):
+**Arquivo de configuração** (`apis/api-ciclo-vida-exemplo.retirementDate.yaml`):
 ```yaml
-name: Minha API
-path: /api/v1/minha-api
+name: API Exemplo Ciclo de Vida
+path: /api/v1/exemplo
 state: deprecated
 retirementDate: "2025-12-31"
 version: 1.0.0
@@ -231,9 +237,13 @@ apim api upgrade-access -s prod \
 
 **Cenário**: Migrar clientes da API v1.0 para v2.0
 
+**Arquivos de exemplo disponíveis**:
+- [apis/api-migracao-v1.yaml](apis/api-migracao-v1.yaml) - API v1.0 (antiga)
+- [apis/api-migracao-v2.yaml](apis/api-migracao-v2.yaml) - API v2.0 (nova, com instruções)
+
 ```bash
 # 1. Importar nova versão da API
-apim api import -c apis/minha-api-v2.yaml -s prod
+apim api import -c apis/api-migracao-v2.yaml -s prod
 
 # 2. Migrar clientes e depreciar API antiga
 apim api upgrade-access -s prod \

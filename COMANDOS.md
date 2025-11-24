@@ -60,6 +60,11 @@ apim api get -s prod -wide
 
 ### Importar API
 
+**Arquivos de exemplo disponíveis**:
+- [apis/petstore-api.yaml](apis/petstore-api.yaml) - Exemplo básico com configuração por ambiente
+- [apis/api-completa-exemplo.yaml](apis/api-completa-exemplo.yaml) - Exemplo completo com todos os campos
+- Veja [apis/README.md](apis/README.md) para todos os exemplos disponíveis
+
 ```bash
 # Importar API em desenvolvimento
 apim api import -c apis/petstore-api.yaml -s dev
@@ -123,6 +128,13 @@ apim app get -s prod -n "Minha Aplicação*"
 
 ### Importar Aplicação
 
+**Arquivos de exemplo disponíveis**:
+- [apps/myapp.yaml](apps/myapp.yaml), [apps/myapp.prod.yaml](apps/myapp.prod.yaml) - Exemplo básico
+- [apps/app-simples-com-api.yaml](apps/app-simples-com-api.yaml) - Aplicação com uma API
+- [apps/app-multiplas-apis.yaml](apps/app-multiplas-apis.yaml) - Aplicação com múltiplas APIs
+- [apps/app-completa-com-apis.yaml](apps/app-completa-com-apis.yaml) - Aplicação completa
+- Veja [apps/EXEMPLOS_APIS.md](apps/EXEMPLOS_APIS.md) para todos os exemplos
+
 ```bash
 # Importar aplicação em desenvolvimento
 apim app import -c apps/myapp.yaml -s dev
@@ -173,6 +185,9 @@ apim org get -s prod -n "Parceiro*"
 ```
 
 ### Importar Organização
+
+**Arquivos de exemplo disponíveis**:
+- [orgs/partner-org.yaml](orgs/partner-org.yaml), [orgs/partner-org.prod.yaml](orgs/partner-org.prod.yaml) - Exemplo com override
 
 ```bash
 # Importar organização em desenvolvimento
@@ -393,14 +408,16 @@ Para informações completas sobre gerenciamento do ciclo de vida de APIs (depre
 
 ### Exemplo: Depreciar uma API
 
+**Arquivo de exemplo**: [apis/api-ciclo-vida-exemplo.deprecated.yaml](apis/api-ciclo-vida-exemplo.deprecated.yaml) ou [apis/api-ciclo-vida-exemplo.retirementDate.yaml](apis/api-ciclo-vida-exemplo.retirementDate.yaml)
+
 ```bash
-apim api import -c apis/minha-api.yaml -s prod -force
+apim api import -c apis/api-ciclo-vida-exemplo.deprecated.yaml -s prod -force
 ```
 
-**Arquivo de configuração** (`apis/minha-api.yaml`):
+**Arquivo de configuração** (`apis/api-ciclo-vida-exemplo.deprecated.yaml`):
 ```yaml
-name: Minha API
-path: /api/v1/minha-api
+name: API Exemplo Ciclo de Vida
+path: /api/v1/exemplo
 state: deprecated
 retirementDate: "2025-12-31"
 version: 1.0.0
@@ -409,10 +426,18 @@ organization: Minha Organização
 
 ### Exemplo: Migrar Clientes para Nova Versão
 
+**Arquivos de exemplo disponíveis**:
+- [apis/api-migracao-v1.yaml](apis/api-migracao-v1.yaml) - API v1.0 (antiga)
+- [apis/api-migracao-v2.yaml](apis/api-migracao-v2.yaml) - API v2.0 (nova)
+
 ```bash
+# 1. Criar nova versão
+apim api import -c apis/api-migracao-v2.yaml -s prod
+
+# 2. Migrar clientes e depreciar API antiga
 apim api upgrade-access -s prod \
-  -n "*Nova-API*" \
-  -refAPIName "*API-Antiga*" \
+  -n "*Minha API v2.0*" \
+  -refAPIName "*Minha API v1.0*" \
   -refAPIDeprecate true \
   -refAPIRetire true \
   -refAPIRetireDate "31.12.2025"

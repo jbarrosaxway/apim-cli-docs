@@ -132,6 +132,15 @@ exemplos-ambiente/
     └── partner-org.prod.yaml    # Override para prod
 ```
 
+## Arquivos de Exemplo
+
+Para facilitar a consulta, todos os arquivos YAML de exemplo estão organizados nas seguintes pastas:
+
+- **APIs**: [apis/](apis/) - Veja [apis/README.md](apis/README.md) para lista completa
+- **Aplicações**: [apps/](apps/) - Veja [apps/EXEMPLOS_APIS.md](apps/EXEMPLOS_APIS.md) para exemplos com acesso a APIs
+- **Organizações**: [orgs/](orgs/)
+- **Configurações**: [conf/](conf/)
+
 ## Próximos Passos
 
 1. Leia o [README.md](README.md) para documentação completa
