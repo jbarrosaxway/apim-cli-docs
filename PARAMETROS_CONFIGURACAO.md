@@ -452,3 +452,6 @@ clientOrgsMode=ignore
 - [Documentação Oficial do APIM-CLI](https://github.com/Axway-API-Management-Plus/apim-cli/wiki)
 - [Exemplos no Repositório](https://github.com/Axway-API-Management-Plus/apim-cli/tree/develop/examples)
 
+
+
+

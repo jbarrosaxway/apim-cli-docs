@@ -182,3 +182,6 @@ O CLI automaticamente mescla os arquivos, adicionando a Payment API em produçã
 - [Documentação Oficial do APIM-CLI](https://github.com/Axway-API-Management-Plus/apim-cli/wiki)
 - Arquivos de exemplo em `apps/` deste diretório
 
+
+
+
