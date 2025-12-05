@@ -369,28 +369,75 @@ zeroDowntimeUpdate=false
 zeroDowntimeUpdate=true
 ```
 
+## Parâmetros Apenas via Linha de Comando
+
+Alguns parâmetros **não podem ser configurados via arquivo de propriedades** e devem ser passados diretamente na linha de comando.
+
+### `overrideSpecBasePath`
+**Tipo**: Boolean (flag)  
+**Disponível**: Apenas via linha de comando  
+**Padrão**: `false`
+
+**⚠️ IMPORTANTE**: Este parâmetro **não pode ser configurado** em arquivos `env.properties`. Ele deve ser passado diretamente na linha de comando usando a flag `-overrideSpecBasePath`.
+
+Controla como o `backendBasePath` do arquivo de configuração interage com a especificação da API (Swagger/OpenAPI).
+
+**Comportamento padrão (`false` ou não especificado)**:
+- O `backendBasePath` do arquivo de configuração atualiza o **ServiceProfile** da API
+- A especificação (Swagger/OpenAPI) mantém seus valores originais ou é complementada apenas se faltar informação
+- O `resourcePath` (parte da especificação) não é incluído no `backendBasePath` exportado
+
+**Com `-overrideSpecBasePath` (flag ativada)**:
+- O `backendBasePath` do arquivo de configuração **sobrescreve** os valores na especificação:
+  - **Swagger 2.x**: Sobrescreve `host`, `schemes` e `basePath`
+  - **OpenAPI 3.x**: Sobrescreve a URL na seção `servers`
+- O **ServiceProfile** não é atualizado com o `backendBasePath` do arquivo (usa o valor da especificação)
+- Na exportação, o `backendBasePath` inclui o `resourcePath` se presente
+- Na comparação de ServiceProfiles, usa `contains` em vez de `equals`
+
+**Restrições**:
+- **Não funciona** para WSDL e WADL (o CLI automaticamente desabilita para esses tipos)
+- Funciona apenas para **Swagger 2.x** e **OpenAPI 3.x**
+
+**Quando usar**:
+- Quando o `resourcePath` (definido na especificação) deve ser gerenciado pela especificação em vez do arquivo de configuração
+- Quando você quer que o `backendBasePath` do arquivo de configuração sobrescreva completamente os valores da especificação
+- Para resolver o issue [#354](https://github.com/Axway-API-Management-Plus/apim-cli/issues/354)
+
+**Exemplo de uso**:
+```bash
+# Importar API com overrideSpecBasePath ativado
+apim api import -c apis/petstore-api.yaml -s prod -overrideSpecBasePath
+
+# Exportar API (o parâmetro afeta como o backendBasePath é exportado)
+apim api export -n "PetStore API" -s prod -overrideSpecBasePath
+```
+
+**Nota**: Este parâmetro foi introduzido para resolver o issue [#354](https://github.com/Axway-API-Management-Plus/apim-cli/issues/354), permitindo que o `resourcePath` (parte da especificação) seja gerenciado pela especificação em vez do arquivo de configuração.
+
 ## Resumo dos Parâmetros
 
-| Parâmetro | Tipo | Padrão | Categoria |
-|-----------|------|--------|-----------|
-| `host` | String | - | Conexão |
-| `port` | Integer | `8075` | Conexão |
-| `username` | String | - | Conexão |
-| `password` | String | - | Conexão |
-| `force` | Boolean | `false` | Comportamento |
-| `ignoreQuotas` | Boolean | `false` | Comportamento |
-| `clientAppsMode` | String | `add` | Comportamento |
-| `clientOrgsMode` | String | `add` | Comportamento |
-| `quotaMode` | String | `add` | Comportamento |
-| `httpProxyHost` | String | - | Proxy |
-| `httpProxyPort` | Integer | - | Proxy |
-| `httpProxyUsername` | String | - | Proxy |
-| `httpProxyPassword` | String | - | Proxy |
-| `apiBasepath` | String | `/api/portal/v1.4` | Avançado |
-| `retryDelay` | Integer | `1000` | Avançado |
-| `rollback` | Boolean | `true` | Avançado |
-| `validateRemoteHost` | Boolean | `true` | Avançado |
-| `zeroDowntimeUpdate` | Boolean | `false` | Avançado |
+| Parâmetro | Tipo | Padrão | Categoria | Via Arquivo |
+|-----------|------|--------|-----------|-------------|
+| `host` | String | - | Conexão | ✅ |
+| `port` | Integer | `8075` | Conexão | ✅ |
+| `username` | String | - | Conexão | ✅ |
+| `password` | String | - | Conexão | ✅ |
+| `force` | Boolean | `false` | Comportamento | ✅ |
+| `ignoreQuotas` | Boolean | `false` | Comportamento | ✅ |
+| `clientAppsMode` | String | `add` | Comportamento | ✅ |
+| `clientOrgsMode` | String | `add` | Comportamento | ✅ |
+| `quotaMode` | String | `add` | Comportamento | ✅ |
+| `httpProxyHost` | String | - | Proxy | ✅ |
+| `httpProxyPort` | Integer | - | Proxy | ✅ |
+| `httpProxyUsername` | String | - | Proxy | ✅ |
+| `httpProxyPassword` | String | - | Proxy | ✅ |
+| `apiBasepath` | String | `/api/portal/v1.4` | Avançado | ✅ |
+| `retryDelay` | Integer | `1000` | Avançado | ✅ |
+| `rollback` | Boolean | `true` | Avançado | ✅ |
+| `validateRemoteHost` | Boolean | `true` | Avançado | ✅ |
+| `zeroDowntimeUpdate` | Boolean | `false` | Avançado | ✅ |
+| `overrideSpecBasePath` | Boolean | `false` | Avançado | ❌ (apenas CLI) |
 
 ## Exemplo de Configuração Completa
 
@@ -451,6 +498,8 @@ clientOrgsMode=ignore
 
 - [Documentação Oficial do APIM-CLI](https://github.com/Axway-API-Management-Plus/apim-cli/wiki)
 - [Exemplos no Repositório](https://github.com/Axway-API-Management-Plus/apim-cli/tree/develop/examples)
+
+
 
 
 
