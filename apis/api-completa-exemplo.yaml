@@ -124,6 +124,27 @@ corsProfiles:
 #         period: "hour"
 #         per: 1
 
+# API Methods com Tags (opcional)
+# Permite configurar tags específicas para cada método da API
+# apiMethods:
+#   - name: createUser
+#     summary: Criar novo usuário
+#     descriptionType: original
+#     tags:
+#       stage:
+#         - dev
+#       category:
+#         - user-management
+#   - name: getUserById
+#     summary: Buscar usuário por ID
+#     descriptionType: original
+#     tags:
+#       stage:
+#         - prod
+#         - qa
+#       priority:
+#         - high
+
 
 
 

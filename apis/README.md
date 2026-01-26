@@ -56,6 +56,12 @@ Demonstram configuração base com overrides por ambiente:
 
 **Uso**: Referência completa de todos os campos disponíveis.
 
+#### 6. Tags em Métodos
+
+- **`api-metodos-com-tags-exemplo.yaml`** - API com tags configuradas em métodos individuais
+
+**Uso**: Demonstra como incluir tags em métodos específicos da API para categorização e organização.
+
 ## Como Usar
 
 ### Exemplo 1: Importar API com Versão Diferente
@@ -118,10 +124,21 @@ apim api import -c apis/petstore-api.yaml -s prod
 
 **O campo `name` NÃO é usado para identificação!**
 
+### Exemplo 5: Tags em Métodos
+
+```bash
+# Importar API com tags em métodos
+apim api import -c apis/api-metodos-com-tags-exemplo.yaml -s prod
+
+# Exportar API incluindo métodos e tags
+apim api export -s prod -n "API com Métodos e Tags" -exportMethods true
+```
+
 ## Referências
 
 - [IDENTIFICACAO_API.md](../IDENTIFICACAO_API.md) - Como o CLI identifica APIs
 - [CICLO_VIDA_API.md](../CICLO_VIDA_API.md) - Gerenciamento de ciclo de vida
+- [TAGS_EM_METODOS.md](../TAGS_EM_METODOS.md) - Como incluir tags em métodos
 - [README.md](../README.md) - Documentação principal
 
 

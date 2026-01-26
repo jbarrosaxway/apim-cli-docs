@@ -1,0 +1,130 @@
+# Exemplo: API com Tags em Métodos
+# Este arquivo demonstra como incluir tags em métodos individuais de uma API
+
+name: API com Métodos e Tags
+path: /api/v1/metodos-tags
+version: 1.0.0
+state: published
+organization: Minha Organização
+
+# Descrição
+summary: API de exemplo com tags em métodos
+descriptionType: manual
+descriptionManual: |
+  Esta API demonstra como configurar tags em métodos individuais.
+  
+  As tags permitem categorizar e organizar métodos da API para facilitar
+  a gestão, filtragem e controle de acesso.
+
+# Backend Basepath (opcional)
+backendBasepath: https://backend.example.com:8080
+
+# Tags da API (opcional - tags no nível da API)
+tags:
+  - exemplo
+  - metodos
+  - tags
+
+# Security Profiles
+securityProfiles:
+  - name: "_default"
+    isDefault: true
+    devices:
+      - name: API Key
+        type: apiKey
+        order: 0
+        properties:
+          apiKeyFieldName: KeyId
+          takeFrom: HEADER
+
+# Inbound Profiles
+inboundProfiles:
+  _default:
+    securityProfile: "_default"
+    corsProfile: "_default"
+    monitorAPI: true
+
+# Outbound Profiles
+outboundProfiles:
+  _default:
+    authenticationProfile: "_default"
+    routeType: proxy
+
+# Authentication Profiles
+authenticationProfiles:
+  - name: "_default"
+    isDefault: true
+    type: apiKey
+    parameters:
+      apiKey: "your-api-key-here"
+      apiKeyField: "KeyId"
+      httpLocation: "QUERYSTRING_PARAMETER"
+
+# API Methods com Tags
+# Cada método pode ter tags próprias para categorização
+apiMethods:
+  # Método 1: Criar usuário com tag "stage: dev"
+  - name: createUser
+    summary: Criar novo usuário
+    descriptionType: original
+    tags:
+      stage:
+        - dev
+      environment:
+        - development
+        - testing
+  
+  # Método 2: Logout com tag "stage: dev"
+  - name: logoutUser
+    summary: Fazer logout do usuário
+    descriptionType: original
+    tags:
+      stage:
+        - dev
+      category:
+        - authentication
+  
+  # Método 3: Buscar usuário com múltiplas tags
+  - name: getUserById
+    summary: Buscar usuário por ID
+    descriptionType: original
+    tags:
+      stage:
+        - prod
+        - qa
+      category:
+        - read
+        - user-management
+      priority:
+        - high
+  
+  # Método 4: Atualizar usuário
+  - name: updateUser
+    summary: Atualizar dados do usuário
+    descriptionType: original
+    tags:
+      stage:
+        - prod
+      category:
+        - write
+        - user-management
+      priority:
+        - medium
+
+# Explicação da Estrutura de Tags em Métodos:
+#
+# - apiMethods: Array de objetos, cada um representando um método da API
+# - name: Nome do método (deve corresponder ao nome do método na especificação OpenAPI/Swagger)
+# - summary: Resumo do método (opcional)
+# - descriptionType: Tipo de descrição ("original", "manual", "url", "markdown")
+# - tags: Objeto onde:
+#   * Cada chave é o nome da tag (ex: "stage", "category", "priority")
+#   * Cada valor é um array de strings com os valores da tag
+#
+# Exemplo de uso:
+#   tags:
+#     nome-da-tag:
+#       - valor1
+#       - valor2
+#     outra-tag:
+#       - valor3
